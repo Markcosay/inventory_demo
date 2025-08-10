@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-box"></i> Items</h5>
+                <h2>{{ total_items }}</h2>
+                <small>Total Items</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-exclamation-triangle"></i> Low Stock</h5>
+                <h2>{{ low_stock_items }}</h2>
+                <small>Items Needing Restock</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-cash"></i> Today's Sales</h5>
+                <h2>{{ today_sales }}</h2>
+                <small>Sales Recorded</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-people"></i> Customers</h5>
+                <h2>{{ total_customers }}</h2>
+                <small>Registered Customers</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-activity"></i> Recent Activities</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Action</th>
+                                <th>User</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in recent_logs %}
+                            <tr>
+                                <td>{{ log.timestamp.strftime('%H:%M:%S') }}</td>
+                                <td><span class="badge bg-secondary">{{ log.action_type }}</span></td>
+                                <td>{{ log.employee.name if log.employee else 'System' }}</td>
+                                <td>{{ log.description }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-lightning"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('record_sale') }}" class="btn btn-success">
+                        <i class="bi bi-cash"></i> Record Sale
+                    </a>
+                    <a href="{{ url_for('restock_item') }}" class="btn btn-warning">
+                        <i class="bi bi-arrow-up-circle"></i> Restock Item
+                    </a>
+                    <a href="{{ url_for('add_item') }}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Add Item
+                    </a>
+                    <a href="{{ url_for('add_customer') }}" class="btn btn-info">
+                        <i class="bi bi-person-plus"></i> Add Customer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
